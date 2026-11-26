@@ -14,20 +14,9 @@ Guide for agents working in `vhogemann.github.io` (Victor Högemann's personal b
 .
 ├── AGENTS.md
 └── docs/                              # Jekyll site root (GitHub Pages source)
-    ├── _config.yml                    # Site metadata, social links, build config
-    ├── _includes/
-    │   ├── head.html                  # Meta tags, TuiCss + site-theme.css, Atom feed
-    │   ├── header.html                # Fixed top nav bar + cyan TUI site banner
-    │   └── footer.html                # Social links (GitHub, Twitter/X, LinkedIn, Mastodon) + copyright
-    ├── _layouts/
-    │   ├── default.html               # Base HTML shell (loads tuicss.min.js)
-    │   ├── home.html                  # 2-column responsive grid of post cards
-    │   ├── page.html                  # Generic TUI window wrapper for static pages
-    │   └── post.html                  # Single post window (date, categories, #tags, body)
+    ├── _config.yml                    # Site metadata, social links, build config (`theme: minima`)
     ├── _posts/                        # Blog posts (YYYY-MM-DD-slug.md)
     ├── assets/
-    │   ├── css/site-theme.css         # Custom styling on top of TuiCss
-    │   ├── vendor/tuicss/             # Vendored TuiCss CSS, JS, and background PNGs
     │   ├── images/posts/<slug>/       # Preferred image directory for new posts
     │   └── ...                        # Legacy post images & subfolders
     ├── index.md                       # Home page (`layout: home`)
@@ -41,10 +30,8 @@ Guide for agents working in `vhogemann.github.io` (Victor Högemann's personal b
 
 ## Theme & Styling
 
-- Although `docs/_config.yml` specifies `theme: minima`, the site overrides layouts and includes with a custom retro terminal UI built on **TuiCss** (`docs/assets/vendor/tuicss/tuicss.min.css` & `tuicss.min.js`).
-- Custom layout, grid, code blocks, tags, tables, and responsive breakpoints (`<= 980px` single-column grid, `<= 640px` compact nav) live in `docs/assets/css/site-theme.css`.
-- `home.html` renders each post's `image` on its card along with a 220-char plain-text excerpt (`post.excerpt`).
-- `post.html` displays `page.date`, `page.categories`, and `page.tags` as `#tag` chips. The hero `page.image` block in `post.html` is intentionally commented out—images shown inside posts come from the markdown body.
+- Uses the vanilla Jekyll **`minima`** theme (`~> 2.5`), configured in `docs/_config.yml` (`theme: minima`) with no local `_layouts/`, `_includes/`, `_sass/`, or custom CSS overrides.
+- Built-in `minima` layouts (`default`, `home`, `page`, `post`) handle all page rendering.
 
 ## Content & Post Conventions
 
@@ -86,7 +73,7 @@ docker compose --profile build run --rm jekyll-build
 
 ## Known Quirks / Minor Backlog
 
-- `docs/_config.yml` has a typo `show_excertps: true` (unused by custom `home.html`) and an empty `url: ""`.
+- `docs/_config.yml` has a typo `show_excertps: true` (should be `show_excerpts: true` for `minima` to display excerpts on the home page) and an empty `url: ""`.
 - `docs/Gemfile` lists `gem "jekyll-feed", "~> 0.6"` twice and enables both `jekyll` and `github-pages`.
 - `docs/about.md` has a small typo (`"radom"`).
 - `docs/_posts/2024-10-07-hosting-gcp-cloud-run.md` (English version) still has `portuguese` in `tags`.
